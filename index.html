@@ -2,234 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b5d">
 <title>DIAGLOOP | Confidant Healthcare Services</title>
 
 <style>
 :root {
-  --navy: #123b5d;
-  --teal: #078b8b;
-  --light: #f3f7fa;
-  --white: #ffffff;
-  --text: #243746;
-  --muted: #687b89;
-  --border: #dce5eb;
-  --danger: #b42318;
+ --navy:#123b5d;
+ --teal:#078b8b;
+ --light:#f3f7fa;
+ --white:#fff;
+ --text:#243746;
+ --border:#dce5eb;
+ --muted:#687b89;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:var(--light);color:var(--text)
 }
-
-header {
-  background: var(--navy);
-  color: white;
-  padding: 22px 18px;
+header{
+ background:var(--navy);color:white;
+ padding:20px
 }
-
-header h1 {
-  margin: 0 0 6px;
-  font-size: 25px;
-  letter-spacing: 1px;
+header h1{margin:0 0 7px}
+header p{margin:5px 0;font-size:13px}
+.facility{font-weight:bold;color:#a9eeee}
+.container{max-width:1150px;margin:auto;padding:15px}
+.notice{
+ background:#fff8e5;border:1px solid #efd58a;
+ padding:12px;border-radius:7px;font-size:13px;
+ line-height:1.5;margin-bottom:15px
 }
-
-header p {
-  margin: 4px 0;
-  font-size: 13px;
+nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+button{
+ cursor:pointer;border:0;border-radius:6px;
+ padding:11px 14px;font-weight:bold
 }
-
-.facility {
-  font-weight: bold;
-  color: #a9eeee;
+nav button{
+ flex:1 1 125px;background:white;
+ color:var(--navy);border:1px solid var(--border)
 }
-
-.container {
-  max-width: 1050px;
-  margin: auto;
-  padding: 16px;
+nav button.active,.primary{background:var(--teal);color:white}
+.secondary{background:var(--navy);color:white}
+.danger{background:#a83232;color:white}
+.page{display:none}
+.page.active{display:block}
+h2{color:var(--navy)}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:9px;padding:17px;margin-bottom:15px
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px
 }
-
-nav button {
-  flex: 1 1 130px;
-  border: 0;
-  border-radius: 7px;
-  padding: 12px 8px;
-  background: white;
-  color: var(--navy);
-  font-weight: bold;
-  cursor: pointer;
-  border: 1px solid var(--border);
+.stat{
+ background:white;padding:17px;border-radius:8px;
+ border-left:4px solid var(--teal)
 }
-
-nav button.active {
-  background: var(--teal);
-  color: white;
+.stat strong{display:block;font-size:25px;margin-top:8px;color:var(--navy)}
+label{display:block;font-weight:bold;margin:12px 0 6px;font-size:14px}
+input,select,textarea{
+ width:100%;padding:11px;border:1px solid #cbd7df;
+ border-radius:6px;font-size:15px;background:white
 }
-
-.page { display: none; }
-.page.active { display: block; }
-
-h2 {
-  color: var(--navy);
-  margin-top: 8px;
+textarea{min-height:85px;resize:vertical}
+.primary{margin-top:14px}
+.result{
+ border:1px solid var(--border);padding:12px;
+ border-radius:7px;margin-top:10px;background:white
 }
-
-.card {
-  background: white;
-  padding: 18px;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+.muted{font-size:13px;color:var(--muted)}
+.success{color:#087443;font-weight:bold;margin-top:10px}
+.error{color:#b42318;font-weight:bold;margin-top:10px}
+.checklist{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:8px;margin-top:12px
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 12px;
+.checkitem{
+ background:#f5f8fa;border:1px solid var(--border);
+ padding:9px;border-radius:6px;font-size:14px
 }
-
-.stat {
-  background: white;
-  border-radius: 9px;
-  padding: 18px;
-  border-left: 4px solid var(--teal);
-  border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.checkitem input{width:auto;margin-right:7px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--border);padding:9px;text-align:left}
+th{background:#edf4f7;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.badge{
+ display:inline-block;padding:4px 7px;border-radius:5px;
+ background:#e5f3f3;color:#075e5e;font-size:12px
 }
-
-.stat strong {
-  display: block;
-  font-size: 27px;
-  color: var(--navy);
-  margin-top: 8px;
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:500px){
+ .container{padding:10px}
+ .card{padding:12px}
 }
-
-label {
-  display: block;
-  margin: 13px 0 6px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd7df;
-  border-radius: 6px;
-  background: white;
-  font-size: 16px;
-}
-
-.primary {
-  background: var(--teal);
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 13px 18px;
-  margin-top: 17px;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.secondary {
-  background: var(--navy);
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 10px 14px;
-  margin: 5px 4px 5px 0;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.notice {
-  background: #fff8e5;
-  border: 1px solid #f0d58a;
-  padding: 12px;
-  border-radius: 7px;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 15px;
-}
-
-.success {
-  color: #087443;
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-.error {
-  color: var(--danger);
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-.result {
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 13px;
-  margin-top: 10px;
-  background: white;
-}
-
-.result strong { color: var(--navy); }
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-th, td {
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-th {
-  background: #edf4f7;
-  color: var(--navy);
-}
-
-.table-wrap { overflow-x: auto; }
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 25px 10px;
-}
-
-@media (max-width: 500px) {
-  header h1 { font-size: 21px; }
-  .container { padding: 11px; }
-  .card { padding: 14px; }
+@media print{
+ header,nav,.notice,.no-print,footer{display:none!important}
+ body{background:white}
+ .page{display:none!important}
+ #reports{display:block!important}
+ .card{border:0}
 }
 </style>
 </head>
@@ -237,494 +111,677 @@ footer {
 <body>
 
 <header>
-  <h1>DIAGLOOP</h1>
-  <p class="facility">CONFIDANT HEALTHCARE SERVICES</p>
-  <p>Itoki, Agbado Oja–Abule Ijoko Road, Ifo, Ogun State, Nigeria.</p>
-  <p><em>Every Request. Every Test. Every Result. Connected.</em></p>
+<h1>DIAGLOOP</h1>
+<p class="facility">CONFIDANT HEALTHCARE SERVICES</p>
+<p>Itoki, Agbado Oja–Abule Ijoko Road, Ifo, Ogun State, Nigeria.</p>
+<p><em>Every Request. Every Test. Every Result. Connected.</em></p>
 </header>
 
 <div class="container">
 
-  <div class="notice">
-    <strong>Development version:</strong> This application stores records
-    locally in the current browser. It is not yet secured for real patient
-    information and does not synchronise between devices. Use fictional
-    test records only.
-  </div>
+<div class="notice">
+<strong>Development version:</strong>
+This application stores records locally in this browser.
+It is not yet secured for real patient information and does not
+synchronise between devices. Use fictional test records only.
+</div>
 
-  <nav>
-    <button class="active" data-page="dashboard">Dashboard</button>
-    <button data-page="patients">Patients</button>
-    <button data-page="register">Register Patient</button>
-    <button data-page="visits">Visit Records</button>
-  </nav>
+<nav>
+<button class="active" data-page="dashboard">Dashboard</button>
+<button data-page="patients">Patients</button>
+<button data-page="register">Register Patient</button>
+<button data-page="requests">Investigation Requests</button>
+<button data-page="laboratory">Laboratory</button>
+<button data-page="ultrasound">Ultrasound</button>
+<button data-page="cardiac">ECG / ECHO</button>
+<button data-page="reports">Reports</button>
+<button data-page="visits">Visit Records</button>
+</nav>
 
-  <!-- DASHBOARD -->
-  <section id="dashboard" class="page active">
-    <h2>Dashboard</h2>
-    <p class="muted">Facility overview</p>
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+<h2>Facility Dashboard</h2>
+<div class="grid">
+<div class="stat">Total Patients<strong id="totalPatients">0</strong></div>
+<div class="stat">Total Visits<strong id="totalVisits">0</strong></div>
+<div class="stat">Investigation Requests<strong id="totalRequests">0</strong></div>
+<div class="stat">Pending Requests<strong id="pendingRequests">0</strong></div>
+</div>
+<div class="card" style="margin-top:15px">
+<h3>Welcome to DIAGLOOP</h3>
+<p>Manage patients, laboratory investigations, ultrasound,
+ECG, ECHO and diagnostic reports from one workspace.</p>
+</div>
+</section>
 
-    <div class="stats">
-      <div class="stat">
-        Total Patients
-        <strong id="totalPatients">0</strong>
-      </div>
+<!-- PATIENT REGISTRATION -->
+<section id="register" class="page">
+<h2>Register New Patient</h2>
+<div class="card">
+<form id="patientForm">
+<label>Full Name *</label>
+<input id="fullName" required>
+<label>Sex *</label>
+<select id="sex" required>
+<option value="">Select sex</option>
+<option>Male</option><option>Female</option>
+</select>
+<label>Date of Birth (Optional)</label>
+<input id="dob" type="date">
+<label>Age Category *</label>
+<select id="ageCategory" required>
+<option value="">Select age category</option>
+<option>Adult</option><option>Child</option><option>Infant</option>
+</select>
+<label>Phone Number</label>
+<input id="phone" type="tel">
+<button class="primary">Register Patient</button>
+<div id="registrationMessage"></div>
+</form>
+</div>
+</section>
 
-      <div class="stat">
-        Total Visits
-        <strong id="totalVisits">0</strong>
-      </div>
+<!-- PATIENT SEARCH -->
+<section id="patients" class="page">
+<h2>Patient Records</h2>
+<div class="card">
+<label>Search by patient name, ID or phone</label>
+<input id="patientSearch" placeholder="Enter search details">
+<div id="searchResults"></div>
+</div>
+<div id="patientProfile"></div>
+</section>
 
-      <div class="stat">
-        Today's Visits
-        <strong id="todayVisits">0</strong>
-      </div>
-    </div>
+<!-- INVESTIGATION REQUESTS -->
+<section id="requests" class="page">
+<h2>New Investigation Request</h2>
+<div class="card">
+<label>Select Patient *</label>
+<select id="requestPatient">
+<option value="">Select registered patient</option>
+</select>
 
-    <div class="card" style="margin-top:16px">
-      <h3>Welcome to DIAGLOOP</h3>
-      <p>
-        Your diagnostic facility management workspace.
-        Use the navigation buttons to register patients,
-        search existing patients and record visits.
-      </p>
-    </div>
-  </section>
+<label>Visit Reference</label>
+<select id="requestVisit">
+<option value="">Use most recent visit</option>
+</select>
 
-  <!-- PATIENT SEARCH -->
-  <section id="patients" class="page">
-    <h2>Patient Records</h2>
+<label>Requesting Clinician / Referrer</label>
+<input id="referrer" placeholder="Name (optional)">
 
-    <div class="card">
-      <label for="patientSearch">Search patient</label>
-      <input id="patientSearch"
-        type="search"
-        placeholder="Enter patient name, ID or phone number">
+<label>Investigation Department *</label>
+<select id="department">
+<option value="">Select department</option>
+<option>Haematology</option>
+<option>Chemical Pathology</option>
+<option>Serology</option>
+<option>Microbiology</option>
+<option>Parasitology</option>
+<option>Hormonal Assay</option>
+<option>Histology</option>
+<option>Ultrasound</option>
+<option>ECG</option>
+<option>ECHO</option>
+<option>Other</option>
+</select>
 
-      <div id="searchResults"></div>
-    </div>
+<label>Investigations</label>
+<div id="testChoices" class="checklist">
+<p class="muted">Select a department first.</p>
+</div>
 
-    <div id="patientProfile"></div>
-  </section>
+<label>Additional clinical information</label>
+<textarea id="clinicalInfo" placeholder="Optional clinical information"></textarea>
 
-  <!-- REGISTER PATIENT -->
-  <section id="register" class="page">
-    <h2>Register New Patient</h2>
+<button class="primary" id="submitRequest" type="button">
+Create Investigation Request
+</button>
+<div id="requestMessage"></div>
+</div>
+</section>
 
-    <div class="card">
-      <form id="patientForm">
+<!-- LABORATORY -->
+<section id="laboratory" class="page">
+<h2>Laboratory Workbench</h2>
+<div class="card">
+<p class="muted">Select a laboratory request to enter or update its results.</p>
+<div id="labList"></div>
+</div>
+<div id="labEditor"></div>
+</section>
 
-        <label for="fullName">Full Name *</label>
-        <input id="fullName" type="text"
-          placeholder="Enter patient's full name" required>
+<!-- ULTRASOUND -->
+<section id="ultrasound" class="page">
+<h2>Ultrasound Workbench</h2>
+<div class="card">
+<p class="muted">Ultrasound requests and reporting.</p>
+<div id="ultrasoundList"></div>
+</div>
+<div id="ultrasoundEditor"></div>
+</section>
 
-        <label for="sex">Sex *</label>
-        <select id="sex" required>
-          <option value="">Select sex</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-        </select>
+<!-- ECG / ECHO -->
+<section id="cardiac" class="page">
+<h2>ECG / ECHO Workbench</h2>
+<div class="card">
+<p class="muted">Cardiovascular diagnostic requests.</p>
+<div id="cardiacList"></div>
+</div>
+<div id="cardiacEditor"></div>
+</section>
 
-        <label for="dob">Date of Birth (Optional)</label>
-        <input id="dob" type="date">
+<!-- REPORTS -->
+<section id="reports" class="page">
+<h2>Diagnostic Reports</h2>
+<div class="card">
+<label>Search requests by patient name or request number</label>
+<input id="reportSearch" placeholder="Search reports">
+<div id="reportList"></div>
+</div>
+<div id="reportPreview"></div>
+</section>
 
-        <label for="ageCategory">Age Category *</label>
-        <select id="ageCategory" required>
-          <option value="">Select age category</option>
-          <option value="Adult">Adult</option>
-          <option value="Child">Child</option>
-          <option value="Infant">Infant</option>
-        </select>
+<!-- VISITS -->
+<section id="visits" class="page">
+<h2>Visit Records</h2>
+<div class="card"><div id="visitList"></div></div>
+</section>
 
-        <label for="phone">Phone Number (Optional)</label>
-        <input id="phone" type="tel"
-          placeholder="Enter phone number">
-
-        <button class="primary" type="submit">
-          Register Patient
-        </button>
-
-        <div id="registrationMessage"></div>
-      </form>
-    </div>
-  </section>
-
-  <!-- VISIT RECORDS -->
-  <section id="visits" class="page">
-    <h2>Visit Records</h2>
-
-    <div class="card">
-      <p class="muted">
-        Recent patient visits are displayed below.
-      </p>
-      <div id="visitList"></div>
-    </div>
-  </section>
-
-  <footer>
-    CONFIDANT HEALTHCARE SERVICES<br>
-    Powered by DIAGLOOP
-  </footer>
-
+<footer>
+CONFIDANT HEALTHCARE SERVICES<br>
+Powered by DIAGLOOP
+</footer>
 </div>
 
 <script>
 "use strict";
 
-const DB_NAME = "DIAGLOOP_DATABASE";
-const DB_VERSION = 1;
+const DB_NAME="DIAGLOOP_DATABASE";
+const DB_VERSION=2;
 let db;
 
-function localDate() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+const catalog={
+"Haematology":[
+"Full Blood Count (FBC)","Packed Cell Volume (PCV)",
+"Haemoglobin (Hb)","ESR","Blood Film",
+"Blood Group and Genotype","Reticulocyte Count"
+],
+"Chemical Pathology":[
+"Liver Function Test (LFT)",
+"Electrolytes, Urea and Creatinine (E/U/Cr)",
+"Lipid Profile (FLP)","Fasting Blood Glucose",
+"Random Blood Glucose","HbA1c",
+"Total Cholesterol","Uric Acid"
+],
+"Serology":[
+"Widal Test","H. pylori","ASO","Rheumatoid Factor (RF)",
+"C-Reactive Protein (CRP)","VDRL"
+],
+"Microbiology":[
+"Urine M/C/S","Stool M/C/S","Blood Culture",
+"Semen Analysis","High Vaginal Swab M/C/S",
+"Urethral Swab M/C/S"
+],
+"Parasitology":[
+"Malaria Parasite","Stool Microscopy",
+"Urine Microscopy","Blood Parasite Examination"
+],
+"Hormonal Assay":[
+"Hormonal Profile","FSH","LH","Prolactin","TSH",
+"T3","T4","Testosterone","Oestradiol","Progesterone",
+"Beta-hCG","AMH"
+],
+"Histology":[
+"Histopathology","Cytology","Fine Needle Aspiration Cytology"
+],
+"Ultrasound":[
+"Routine Obstetric","Fetal Biophysical Profile",
+"Routine Abdominal","Routine Pelvic","Abdominal-Pelvic",
+"Follicle Tracking","Transvaginal",
+"Trans-abdominal Prostate","Trans-rectal Prostate",
+"Breast","Thyroid","Scrotal","Ocular",
+"Musculoskeletal","Soft Tissue",
+"Interventional Procedures","Colour Doppler"
+],
+"ECG":[
+"Resting ECG","Pre-exercise ECG",
+"Post-exercise ECG","Pre & Post-exercise ECG"
+],
+"ECHO":[
+"Adult Echocardiography","Paediatric Echocardiography"
+],
+"Other":["Other Investigation"]
+};
+
+const parameterSets={
+"Liver Function Test (LFT)":[
+"Total Bilirubin","Direct Bilirubin","Indirect Bilirubin",
+"AST","ALT","ALP","Total Protein","Albumin","Globulin","GGT"
+],
+"Electrolytes, Urea and Creatinine (E/U/Cr)":[
+"Sodium","Potassium","Chloride","Bicarbonate",
+"Urea","Creatinine"
+],
+"Lipid Profile (FLP)":[
+"Total Cholesterol","HDL Cholesterol","LDL Cholesterol",
+"Triglycerides","VLDL Cholesterol"
+],
+"Hormonal Profile":[
+"FSH","LH","Prolactin","TSH","T3","T4",
+"Testosterone","Oestradiol","Progesterone"
+],
+"Full Blood Count (FBC)":[
+"WBC","RBC","Haemoglobin","Haematocrit",
+"MCV","MCH","MCHC","Platelets","Neutrophils",
+"Lymphocytes","Monocytes","Eosinophils","Basophils"
+],
+"HbA1c":["HbA1c"]
+};
+
+const outsourcedTests=new Set([
+"Liver Function Test (LFT)",
+"Electrolytes, Urea and Creatinine (E/U/Cr)",
+"Hormonal Profile","FSH","LH","Prolactin","TSH",
+"T3","T4","Testosterone","Oestradiol","Progesterone",
+"Beta-hCG","AMH","HbA1c","Histopathology",
+"Cytology","Fine Needle Aspiration Cytology"
+]);
+
+function today(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")
+ +"-"+String(d.getDate()).padStart(2,"0");
 }
-
-function makeID(prefix) {
-  if (window.crypto && crypto.randomUUID) {
-    return prefix + crypto.randomUUID().slice(0, 8).toUpperCase();
-  }
-  return prefix + Date.now().toString(36).toUpperCase()
-    + Math.random().toString(36).slice(2, 6).toUpperCase();
+function makeID(prefix){
+ return prefix+(crypto.randomUUID?
+ crypto.randomUUID().slice(0,8).toUpperCase():
+ Date.now().toString(36).toUpperCase());
 }
-
-function openDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-    request.onupgradeneeded = event => {
-      const database = event.target.result;
-
-      if (!database.objectStoreNames.contains("patients")) {
-        const patients = database.createObjectStore(
-          "patients", { keyPath: "id" }
-        );
-        patients.createIndex("name", "name", { unique: false });
-      }
-
-      if (!database.objectStoreNames.contains("visits")) {
-        const visits = database.createObjectStore(
-          "visits", { keyPath: "id" }
-        );
-        visits.createIndex("patientId", "patientId", { unique: false });
-        visits.createIndex("date", "date", { unique: false });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.open(DB_NAME,DB_VERSION);
+  r.onupgradeneeded=e=>{
+   const database=e.target.result;
+   if(!database.objectStoreNames.contains("patients")){
+    const s=database.createObjectStore("patients",{keyPath:"id"});
+    s.createIndex("name","name",{unique:false});
+   }
+   if(!database.objectStoreNames.contains("visits")){
+    const s=database.createObjectStore("visits",{keyPath:"id"});
+    s.createIndex("patientId","patientId",{unique:false});
+   }
+   if(!database.objectStoreNames.contains("requests")){
+    const s=database.createObjectStore("requests",{keyPath:"id"});
+    s.createIndex("patientId","patientId",{unique:false});
+    s.createIndex("date","date",{unique:false});
+   }
+  };
+  r.onsuccess=()=>resolve(r.result);
+  r.onerror=()=>reject(r.error);
+ });
 }
-
-function storeData(storeName, mode, action) {
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(storeName, mode);
-    const store = transaction.objectStore(storeName);
-    const request = action(store);
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+function getAll(name){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(name,"readonly").objectStore(name).getAll();
+  r.onsuccess=()=>resolve(r.result);
+  r.onerror=()=>reject(r.error);
+ });
 }
-
-function getAll(storeName) {
-  return storeData(storeName, "readonly", store => store.getAll());
+function getOne(name,id){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(name,"readonly").objectStore(name).get(id);
+  r.onsuccess=()=>resolve(r.result);
+  r.onerror=()=>reject(r.error);
+ });
 }
-
-function getPatient(id) {
-  return storeData("patients", "readonly", store => store.get(id));
+function addRecord(name,obj){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(name,"readwrite");
+  tx.objectStore(name).add(obj);
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error);
+ });
 }
-
-function saveRecord(storeName, record) {
-  return storeData(storeName, "readwrite", store => store.add(record));
+function updateRecord(name,obj){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(name,"readwrite");
+  tx.objectStore(name).put(obj);
+  tx.oncomplete=()=>resolve(true);
+  tx.onerror=()=>reject(tx.error);
+ });
 }
-
-function showPage(pageName) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === pageName);
-  });
-
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.toggle(
-      "active", button.dataset.page === pageName
-    );
-  });
-
-  if (pageName === "dashboard") updateDashboard();
-  if (pageName === "visits") displayVisits();
-  if (pageName === "patients") searchPatients();
+function el(tag,text){
+ const x=document.createElement(tag);
+ if(text!==undefined)x.textContent=text;
+ return x;
 }
+function message(id,text,kind="success"){
+ const x=document.getElementById(id);
+ x.textContent=text;x.className=kind;
+}
+function safeDate(date){return date||"Not recorded"}
 
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
-  });
+async function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ if(id==="dashboard")await dashboard();
+ if(id==="patients")await searchPatients();
+ if(id==="requests")await loadPatientChoices();
+ if(id==="laboratory")await renderWorklist("lab");
+ if(id==="ultrasound")await renderWorklist("ultrasound");
+ if(id==="cardiac")await renderWorklist("cardiac");
+ if(id==="reports")await renderReports();
+ if(id==="visits")await renderVisits();
+}
+document.querySelectorAll("nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
 });
 
-async function updateDashboard() {
-  const patients = await getAll("patients");
-  const visits = await getAll("visits");
-  const today = localDate();
-
-  document.getElementById("totalPatients").textContent =
-    patients.length;
-
-  document.getElementById("totalVisits").textContent =
-    visits.length;
-
-  document.getElementById("todayVisits").textContent =
-    visits.filter(visit => visit.date === today).length;
+async function dashboard(){
+ const [p,v,r]=await Promise.all([
+ getAll("patients"),getAll("visits"),getAll("requests")
+ ]);
+ document.getElementById("totalPatients").textContent=p.length;
+ document.getElementById("totalVisits").textContent=v.length;
+ document.getElementById("totalRequests").textContent=r.length;
+ document.getElementById("pendingRequests").textContent=
+ r.filter(x=>!["Verified","Completed"].includes(x.status)).length;
 }
 
-function showMessage(elementId, message, type) {
-  const element = document.getElementById(elementId);
-  element.textContent = message;
-  element.className = type;
+document.getElementById("patientForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const patient={
+ id:makeID("DLP-"),
+ name:document.getElementById("fullName").value.trim(),
+ sex:document.getElementById("sex").value,
+ dob:document.getElementById("dob").value,
+ ageCategory:document.getElementById("ageCategory").value,
+ phone:document.getElementById("phone").value.trim(),
+ registeredOn:today()
+ };
+ const visit={
+ id:makeID("VIS-"),patientId:patient.id,
+ date:today(),createdAt:new Date().toISOString()
+ };
+ try{
+  await addRecord("patients",patient);
+  await addRecord("visits",visit);
+  message("registrationMessage","Patient registered. ID: "+patient.id);
+  e.target.reset();await dashboard();
+ }catch(err){
+  message("registrationMessage","Registration failed. Please retry.","error");
+ }
+});
+
+document.getElementById("patientSearch").addEventListener("input",searchPatients);
+async function searchPatients(){
+ const term=document.getElementById("patientSearch").value.toLowerCase().trim();
+ const patients=await getAll("patients");
+ const box=document.getElementById("searchResults");
+ box.replaceChildren();
+ const matches=patients.filter(p=>
+ p.name.toLowerCase().includes(term)||p.id.toLowerCase().includes(term)||
+ (p.phone||"").toLowerCase().includes(term));
+ if(!matches.length){box.textContent="No matching patient found.";return;}
+ matches.forEach(p=>{
+  const card=el("div");card.className="result";
+  card.append(el("strong",p.name),
+   el("p",p.id+" | "+p.sex+" | "+p.ageCategory));
+  const b=el("button","View Profile");b.className="secondary";
+  b.onclick=()=>viewPatient(p.id);
+  card.append(b);box.append(card);
+ });
+}
+async function viewPatient(id){
+ const p=await getOne("patients",id);
+ const visits=(await getAll("visits")).filter(v=>v.patientId===id);
+ const requests=(await getAll("requests")).filter(r=>r.patientId===id);
+ const box=document.getElementById("patientProfile");
+ box.replaceChildren();
+ if(!p)return;
+ const c=el("div");c.className="card";
+ c.append(el("h3","Patient Profile"),
+ el("p","Patient ID: "+p.id),
+ el("p","Name: "+p.name+" | Sex: "+p.sex),
+ el("p","Age Category: "+p.ageCategory+" | DOB: "+(p.dob||"Not provided")),
+ el("p","Phone: "+(p.phone||"Not provided")),
+ el("p","Total visits: "+visits.length),
+ el("p","Investigation requests: "+requests.length));
+ const b=el("button","Request Investigation");b.className="primary";
+ b.onclick=async()=>{
+  await loadPatientChoices(p.id);await showPage("requests");
+ };
+ c.append(b);box.append(c);
 }
 
-document.getElementById("patientForm").addEventListener(
-  "submit", async event => {
-    event.preventDefault();
+async function loadPatientChoices(selected){
+ const patients=await getAll("patients");
+ const select=document.getElementById("requestPatient");
+ select.replaceChildren();
+ select.append(new Option("Select registered patient",""));
+ patients.forEach(p=>select.append(new Option(p.name+" ("+p.id+")",p.id)));
+ if(selected)select.value=selected;
+ const visits=await getAll("visits");
+ const v=document.getElementById("requestVisit");
+ v.replaceChildren();v.append(new Option("Use most recent visit",""));
+ visits.filter(x=>x.patientId===selected).forEach(x=>
+ v.append(new Option(x.id+" — "+x.date,x.id)));
+}
+document.getElementById("requestPatient").addEventListener("change",async e=>{
+ const visits=await getAll("visits");
+ const v=document.getElementById("requestVisit");
+ v.replaceChildren();v.append(new Option("Use most recent visit",""));
+ visits.filter(x=>x.patientId===e.target.value).forEach(x=>
+ v.append(new Option(x.id+" — "+x.date,x.id)));
+});
 
-    const patient = {
-      id: makeID("DLP-"),
-      name: document.getElementById("fullName").value.trim(),
-      sex: document.getElementById("sex").value,
-      dob: document.getElementById("dob").value,
-      ageCategory: document.getElementById("ageCategory").value,
-      phone: document.getElementById("phone").value.trim(),
-      registeredOn: localDate()
-    };
+document.getElementById("department").addEventListener("change",e=>{
+ const box=document.getElementById("testChoices");
+ box.replaceChildren();
+ (catalog[e.target.value]||[]).forEach(test=>{
+  const label=el("label");label.className="checkitem";
+  const input=el("input");input.type="checkbox";input.value=test;
+  label.append(input,document.createTextNode(test));box.append(label);
+ });
+});
 
-    if (!patient.name || !patient.sex || !patient.ageCategory) {
-      showMessage(
-        "registrationMessage",
-        "Please complete all required fields.",
-        "error"
-      );
-      return;
-    }
-
-    const visit = {
-      id: makeID("VIS-"),
-      patientId: patient.id,
-      date: localDate(),
-      createdAt: new Date().toISOString()
-    };
-
-    try {
-      await saveRecord("patients", patient);
-      await saveRecord("visits", visit);
-
-      showMessage(
-        "registrationMessage",
-        "Patient registered successfully. Patient ID: " + patient.id,
-        "success"
-      );
-
-      event.target.reset();
-      await updateDashboard();
-
-    } catch (error) {
-      showMessage(
-        "registrationMessage",
-        "Registration failed. Please try again.",
-        "error"
-      );
-      console.error(error);
-    }
+document.getElementById("submitRequest").addEventListener("click",async()=>{
+ const patientId=document.getElementById("requestPatient").value;
+ const department=document.getElementById("department").value;
+ const selected=[...document.querySelectorAll("#testChoices input:checked")].map(x=>x.value);
+ if(!patientId||!department||!selected.length){
+  message("requestMessage","Select a patient, department and at least one investigation.","error");return;
+ }
+ const visits=(await getAll("visits")).filter(v=>v.patientId===patientId);
+ const visitId=document.getElementById("requestVisit").value||
+ (visits.sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0]||{}).id||"";
+ const batch=makeID("BATCH-");
+ try{
+  for(const test of selected){
+   const outsourced=outsourcedTests.has(test);
+   const req={
+    id:makeID("REQ-"),batchId:batch,patientId,visitId,
+    department,test,date:today(),
+    referrer:document.getElementById("referrer").value.trim(),
+    clinicalInfo:document.getElementById("clinicalInfo").value.trim(),
+    route:outsourced?"Outsourced":"In-house",
+    status:outsourced?"Awaiting dispatch":"Requested",
+    results:{},reportText:"",verifiedBy:"",
+    createdAt:new Date().toISOString()
+   };
+   await addRecord("requests",req);
   }
-);
+  message("requestMessage","Request created successfully. Batch: "+batch);
+  document.getElementById("testChoices").replaceChildren();
+  document.getElementById("clinicalInfo").value="";
+  await dashboard();
+ }catch(err){
+  message("requestMessage","Could not save request. Please retry.","error");
+ }
+});
 
-document.getElementById("patientSearch").addEventListener(
-  "input", searchPatients
-);
+async function renderWorklist(type){
+ const requests=await getAll("requests");
+ const target=type==="lab"?"labList":type==="ultrasound"?"ultrasoundList":"cardiacList";
+ const box=document.getElementById(target);box.replaceChildren();
+ const items=requests.filter(r=>
+ type==="lab"? !["Ultrasound","ECG","ECHO"].includes(r.department):
+ type==="ultrasound"?r.department==="Ultrasound":
+ ["ECG","ECHO"].includes(r.department));
+ if(!items.length){box.textContent="No requests available.";return;}
+ for(const r of items.sort((a,b)=>b.createdAt.localeCompare(a.createdAt))){
+  const p=await getOne("patients",r.patientId);
+  const c=el("div");c.className="result";
+  c.append(el("strong",r.test),
+  el("p",(p?p.name:"Unknown patient")+" | "+r.id),
+  el("p","Route: "+r.route+" | Status: "+r.status));
+  const b=el("button","Open Request");b.className="secondary";
+  b.onclick=()=>openEditor(r.id,type);
+  c.append(b);box.append(c);
+ }
+}
 
-async function searchPatients() {
-  const searchInput = document.getElementById("patientSearch");
-  if (!searchInput) return;
-
-  const term = searchInput.value.trim().toLowerCase();
-  const patients = await getAll("patients");
-  const results = document.getElementById("searchResults");
-
-  results.replaceChildren();
-
-  const matches = patients.filter(patient =>
-    patient.name.toLowerCase().includes(term) ||
-    patient.id.toLowerCase().includes(term) ||
-    (patient.phone || "").toLowerCase().includes(term)
-  );
-
-  if (matches.length === 0) {
-    results.textContent = term
-      ? "No matching patient found."
-      : "No patients registered yet.";
-    return;
+async function openEditor(id,type){
+ const r=await getOne("requests",id);
+ const target=type==="lab"?"labEditor":type==="ultrasound"?"ultrasoundEditor":"cardiacEditor";
+ const box=document.getElementById(target);box.replaceChildren();
+ const p=await getOne("patients",r.patientId);
+ const c=el("div");c.className="card";
+ c.append(el("h3",r.test),el("p","Patient: "+(p?p.name:"Unknown")),
+ el("p","Request ID: "+r.id),el("p","Route: "+r.route),
+ el("p","Current status: "+r.status));
+ const status=el("select");
+ ["Requested","Sample Collected","In Progress","Awaiting dispatch",
+ "Sent to Referral Lab","Result Received","Results Entered",
+ "Verified","Completed"].forEach(s=>status.append(new Option(s,s)));
+ status.value=r.status;
+ c.append(el("label","Processing Status"),status);
+ let fields={};
+ if(type==="lab"){
+  c.append(el("h4","Laboratory Result Parameters"));
+  const params=parameterSets[r.test]||[];
+  if(params.length){
+   params.forEach(param=>{
+    const input=el("input");input.placeholder="Enter result";
+    input.value=r.results[param]||"";
+    fields[param]=input;
+    c.append(el("label",param),input);
+   });
+  }else{
+   const input=el("textarea");input.placeholder="Enter laboratory findings";
+   input.value=r.reportText||"";fields["Findings"]=input;
+   c.append(el("label","Findings"),input);
   }
-
-  matches.forEach(patient => {
-    const box = document.createElement("div");
-    box.className = "result";
-
-    const name = document.createElement("strong");
-    name.textContent = patient.name;
-
-    const details = document.createElement("p");
-    details.className = "muted";
-    details.textContent =
-      patient.id + " | " + patient.sex + " | " +
-      patient.ageCategory;
-
-    const button = document.createElement("button");
-    button.className = "secondary";
-    button.textContent = "View Profile";
-    button.addEventListener("click", () => viewPatient(patient.id));
-
-    box.append(name, details, button);
-    results.appendChild(box);
-  });
-}
-
-async function viewPatient(patientId) {
-  const patient = await getPatient(patientId);
-  const visits = await getAll("visits");
-  const profile = document.getElementById("patientProfile");
-
-  profile.replaceChildren();
-
-  if (!patient) return;
-
-  const patientVisits = visits.filter(
-    visit => visit.patientId === patientId
-  );
-
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const heading = document.createElement("h3");
-  heading.textContent = "Patient Profile";
-
-  const details = document.createElement("p");
-  details.textContent =
-    "Patient ID: " + patient.id +
-    " | Name: " + patient.name +
-    " | Sex: " + patient.sex +
-    " | Age Category: " + patient.ageCategory +
-    " | Date of Birth: " + (patient.dob || "Not provided") +
-    " | Phone: " + (patient.phone || "Not provided");
-
-  const visitHeading = document.createElement("h4");
-  visitHeading.textContent = "Visit History";
-
-  const visitCount = document.createElement("p");
-  visitCount.textContent = "Total visits: " + patientVisits.length;
-
-  const button = document.createElement("button");
-  button.className = "primary";
-  button.textContent = "Record New Visit";
-  button.addEventListener("click", () => addVisit(patient.id));
-
-  card.append(heading, details, visitHeading, visitCount, button);
-  profile.appendChild(card);
-}
-
-async function addVisit(patientId) {
-  const visit = {
-    id: makeID("VIS-"),
-    patientId: patientId,
-    date: localDate(),
-    createdAt: new Date().toISOString()
-  };
-
-  try {
-    await saveRecord("visits", visit);
-    alert("New visit recorded successfully.");
-    await updateDashboard();
-    await viewPatient(patientId);
-  } catch (error) {
-    alert("Could not record visit. Please try again.");
-    console.error(error);
+ }else{
+  const input=el("textarea");
+  input.placeholder=type==="ultrasound"?
+   "Enter scan findings, measurements and impression":
+   "Enter ECG/ECHO findings and interpretation";
+  input.value=r.reportText||"";fields["Findings"]=input;
+  c.append(el("label","Findings and Impression"),input);
+ }
+ const verifier=el("input");verifier.placeholder="Name of authorised reviewer";
+ verifier.value=r.verifiedBy||"";
+ c.append(el("label","Reviewer / Verifier"),verifier);
+ const save=el("button","Save Request");save.className="primary";
+ save.onclick=async()=>{
+  r.status=status.value;r.results={};
+  Object.keys(fields).forEach(k=>r.results[k]=fields[k].value.trim());
+  r.reportText=fields.Findings?fields.Findings.value.trim():"";
+  r.verifiedBy=verifier.value.trim();
+  if(r.status==="Verified"&&!r.verifiedBy){
+   alert("Enter the authorised reviewer's name before marking verified.");return;
   }
+  await updateRecord("requests",r);
+  alert("Request updated successfully.");
+  box.replaceChildren();
+  await renderWorklist(type);await dashboard();
+ };
+ c.append(save);
+ const report=el("button","Preview Report");report.className="secondary";
+ report.onclick=()=>previewReport(r.id);
+ c.append(report);
+ box.append(c);
 }
 
-async function displayVisits() {
-  const visits = await getAll("visits");
-  const patients = await getAll("patients");
-  const list = document.getElementById("visitList");
-
-  list.replaceChildren();
-
-  if (visits.length === 0) {
-    list.textContent = "No visit records available.";
-    return;
-  }
-
-  visits.sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt)
-  );
-
-  const tableWrap = document.createElement("div");
-  tableWrap.className = "table-wrap";
-
-  const table = document.createElement("table");
-  const thead = document.createElement("thead");
-  const headerRow = document.createElement("tr");
-
-  ["Visit ID", "Patient", "Patient ID", "Date"].forEach(label => {
-    const th = document.createElement("th");
-    th.textContent = label;
-    headerRow.appendChild(th);
-  });
-
-  thead.appendChild(headerRow);
-  table.appendChild(thead);
-
-  const tbody = document.createElement("tbody");
-
-  visits.forEach(visit => {
-    const patient = patients.find(
-      item => item.id === visit.patientId
-    );
-
-    const row = document.createElement("tr");
-
-    [
-      visit.id,
-      patient ? patient.name : "Unknown",
-      visit.patientId,
-      visit.date
-    ].forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value;
-      row.appendChild(td);
-    });
-
-    tbody.appendChild(row);
-  });
-
-  table.appendChild(tbody);
-  tableWrap.appendChild(table);
-  list.appendChild(tableWrap);
+async function renderVisits(){
+ const visits=await getAll("visits");
+ const patients=await getAll("patients");
+ const box=document.getElementById("visitList");box.replaceChildren();
+ if(!visits.length){box.textContent="No visit records.";return;}
+ const table=el("table"),head=el("tr");
+ ["Visit ID","Patient","Date"].forEach(t=>head.append(el("th",t)));
+ table.append(head);
+ visits.forEach(v=>{
+  const p=patients.find(x=>x.id===v.patientId);
+  const row=el("tr");
+  row.append(el("td",v.id),el("td",p?p.name:"Unknown"),el("td",v.date));
+  table.append(row);
+ });
+ const wrap=el("div");wrap.className="tablewrap";wrap.append(table);box.append(wrap);
 }
 
-async function startApp() {
-  try {
-    db = await openDatabase();
-    await updateDashboard();
-  } catch (error) {
-    document.body.innerHTML =
-      "<h2>DIAGLOOP could not open its local database.</h2>" +
-      "<p>Please check browser storage settings and reload.</p>";
-    console.error(error);
-  }
+document.getElementById("reportSearch").addEventListener("input",renderReports);
+async function renderReports(){
+ const term=document.getElementById("reportSearch").value.toLowerCase();
+ const requests=await getAll("requests");
+ const patients=await getAll("patients");
+ const box=document.getElementById("reportList");box.replaceChildren();
+ requests.filter(r=>{
+  const p=patients.find(x=>x.id===r.patientId);
+  return r.id.toLowerCase().includes(term)||(p&&p.name.toLowerCase().includes(term));
+ }).forEach(r=>{
+  const p=patients.find(x=>x.id===r.patientId);
+  const c=el("div");c.className="result";
+  c.append(el("strong",r.test),
+   el("p",(p?p.name:"Unknown")+" | "+r.id+" | "+r.status));
+  const b=el("button","Preview Report");b.className="secondary";
+  b.onclick=()=>previewReport(r.id);c.append(b);box.append(c);
+ });
 }
 
-startApp();
+async function previewReport(id){
+ const r=await getOne("requests",id);
+ const p=await getOne("patients",r.patientId);
+ const box=document.getElementById("reportPreview");box.replaceChildren();
+ const c=el("div");c.className="card";
+ c.append(el("h2","CONFIDANT HEALTHCARE SERVICES"),
+ el("p","DIAGNOSTIC INVESTIGATION REPORT"),
+ el("hr"),
+ el("p","Patient: "+p.name),
+ el("p","Patient ID: "+p.id),
+ el("p","Sex: "+p.sex+" | Age category: "+p.ageCategory),
+ el("p","Request number: "+r.id),
+ el("p","Investigation: "+r.test),
+ el("p","Department: "+r.department),
+ el("p","Date: "+r.date),
+ el("p","Processing route: "+r.route),
+ el("p","Status: "+r.status));
+ c.append(el("h3","Results / Findings"));
+ if(Object.keys(r.results||{}).length){
+  Object.entries(r.results).forEach(([k,v])=>c.append(el("p",k+": "+v)));
+ }else c.append(el("p",r.reportText||"No results entered."));
+ c.append(el("p","Reviewer: "+(r.verifiedBy||"Not recorded")));
+ c.append(el("p","This report is a development prototype and requires authorised clinical review."));
+ const b=el("button","Print Report");b.className="primary no-print";
+ b.onclick=()=>window.print();c.append(b);box.append(c);
+ document.getElementById("reportPreview").scrollIntoView({behavior:"smooth"});
+}
+
+async function start(){
+ try{
+  db=await openDB();
+  await dashboard();
+ }catch(err){
+  document.body.innerHTML="<h2>DIAGLOOP database could not be opened.</h2><p>Reload the application and check browser storage.</p>";
+  console.error(err);
+ }
+}
+start();
 </script>
-
 </body>
 </html>
