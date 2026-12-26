@@ -301,90 +301,43 @@ const DB_VERSION=2;
 let db;
 
 const catalog={
-"Haematology":[
-"Full Blood Count (FBC)","Packed Cell Volume (PCV)",
-"Haemoglobin (Hb)","ESR","Blood Film",
-"Blood Group and Genotype","Reticulocyte Count"
-],
-"Chemical Pathology":[
-"Liver Function Test (LFT)",
-"Electrolytes, Urea and Creatinine (E/U/Cr)",
-"Lipid Profile (FLP)","Fasting Blood Glucose",
-"Random Blood Glucose","HbA1c",
-"Total Cholesterol","Uric Acid"
-],
-"Serology":[
-"Widal Test","H. pylori","ASO","Rheumatoid Factor (RF)",
-"C-Reactive Protein (CRP)","VDRL"
-],
-"Microbiology":[
-"Urine M/C/S","Stool M/C/S","Blood Culture",
-"Semen Analysis","High Vaginal Swab M/C/S",
-"Urethral Swab M/C/S"
-],
-"Parasitology":[
-"Malaria Parasite","Stool Microscopy",
-"Urine Microscopy","Blood Parasite Examination"
-],
-"Hormonal Assay":[
-"Hormonal Profile","FSH","LH","Prolactin","TSH",
-"T3","T4","Testosterone","Oestradiol","Progesterone",
-"Beta-hCG","AMH"
-],
-"Histology":[
-"Histopathology","Cytology","Fine Needle Aspiration Cytology"
-],
-"Ultrasound":[
-"Routine Obstetric","Fetal Biophysical Profile",
-"Routine Abdominal","Routine Pelvic","Abdominal-Pelvic",
-"Follicle Tracking","Transvaginal",
-"Trans-abdominal Prostate","Trans-rectal Prostate",
-"Breast","Thyroid","Scrotal","Ocular",
-"Musculoskeletal","Soft Tissue",
-"Interventional Procedures","Colour Doppler"
-],
-"ECG":[
-"Resting ECG","Pre-exercise ECG",
-"Post-exercise ECG","Pre & Post-exercise ECG"
-],
-"ECHO":[
-"Adult Echocardiography","Paediatric Echocardiography"
-],
-"Other":["Other Investigation"]
+ "Haematology":["Full Blood Count (FBC)","Packed Cell Volume (PCV)","Haemoglobin (Hb)","ESR","Blood Film","Blood Group and Genotype","Reticulocyte Count","Sickling Test","Platelet Count","White Blood Cell Count","Prothrombin Time (PT) / INR","Activated Partial Thromboplastin Time (APTT)","Bleeding Time (BT)","Clotting Time (CT)"],
+ "Chemical Pathology":["Liver Function Test (LFT)","Electrolytes, Urea and Creatinine (E/U/Cr)","Lipid Profile (FLP)","Fasting Blood Glucose","Random Blood Glucose","HbA1c","Total Cholesterol","HDL Cholesterol","LDL Cholesterol","Triglycerides","Uric Acid","Calcium","Phosphate","Magnesium","Serum Amylase","Serum Lipase","Total Protein and Albumin"],
+ "Serology":["Widal Test","H. pylori","ASO","Rheumatoid Factor (RF)","C-Reactive Protein (CRP)","VDRL / RPR","HIV 1 & 2 Screening","HBsAg","HCV Antibody","Pregnancy Test (hCG)","Typhoid IgM/IgG","Dengue Screening","COVID-19 Antigen"],
+ "Microbiology":["Urine M/C/S","Stool M/C/S","Blood Culture","Semen Analysis","High Vaginal Swab M/C/S","Urethral Swab M/C/S","Wound Swab M/C/S","Ear Swab M/C/S","Eye Swab M/C/S","Throat Swab M/C/S","Sputum M/C/S","Cervical Swab M/C/S"],
+ "Parasitology":["Malaria Parasite","Stool Microscopy","Urine Microscopy","Blood Parasite Examination","Stool Ova and Cysts","Occult Blood in Stool","Microfilaria Examination"],
+ "Hormonal Assay":["Hormonal Profile","FSH","LH","Prolactin","TSH","T3","T4","Testosterone","Oestradiol","Progesterone","Beta-hCG","AMH","Cortisol","Insulin","DHEA-S","PSA"],
+ "Histology":["Histopathology","Cytology","Fine Needle Aspiration Cytology (FNAC)","Pap Smear","Tissue Biopsy","Body Fluid Cytology","Cervical Biopsy","Endometrial Biopsy"],
+ "Ultrasound":["Routine Obstetric","Early Pregnancy Scan","Fetal Biophysical Profile","Fetal Growth / Well-being Scan","Routine Abdominal","Routine Pelvic","Abdominal-Pelvic","Follicle Tracking","Transvaginal","Trans-abdominal Prostate","Trans-rectal Prostate","Breast","Thyroid","Scrotal","Ocular","Musculoskeletal","Soft Tissue","Hernia Scan","Neonatal / Cranial","Renal / Urinary Tract","Doppler - Arterial","Doppler - Venous","Obstetric Colour Doppler","Interventional Procedures","General Colour Doppler"],
+ "ECG":["Resting ECG","Pre-exercise ECG","Post-exercise ECG","Pre & Post-exercise ECG","12-lead ECG"],
+ "ECHO":["Adult Echocardiography","Paediatric Echocardiography","Doppler Echocardiography","Foetal Echocardiography"],
+ "Other":["Rapid Diagnostic Test (RDT)","Urinalysis","Other Investigation"]
 };
 
 const parameterSets={
-"Liver Function Test (LFT)":[
-"Total Bilirubin","Direct Bilirubin","Indirect Bilirubin",
-"AST","ALT","ALP","Total Protein","Albumin","Globulin","GGT"
-],
-"Electrolytes, Urea and Creatinine (E/U/Cr)":[
-"Sodium","Potassium","Chloride","Bicarbonate",
-"Urea","Creatinine"
-],
-"Lipid Profile (FLP)":[
-"Total Cholesterol","HDL Cholesterol","LDL Cholesterol",
-"Triglycerides","VLDL Cholesterol"
-],
-"Hormonal Profile":[
-"FSH","LH","Prolactin","TSH","T3","T4",
-"Testosterone","Oestradiol","Progesterone"
-],
-"Full Blood Count (FBC)":[
-"WBC","RBC","Haemoglobin","Haematocrit",
-"MCV","MCH","MCHC","Platelets","Neutrophils",
-"Lymphocytes","Monocytes","Eosinophils","Basophils"
-],
-"HbA1c":["HbA1c"]
+ "Liver Function Test (LFT)":["Total Bilirubin","Direct Bilirubin","Indirect Bilirubin","AST","ALT","ALP","Total Protein","Albumin","Globulin","GGT"],
+ "Electrolytes, Urea and Creatinine (E/U/Cr)":["Sodium","Potassium","Chloride","Bicarbonate","Urea","Creatinine"],
+ "Lipid Profile (FLP)":["Total Cholesterol","HDL Cholesterol","LDL Cholesterol","Triglycerides","VLDL Cholesterol"],
+ "Hormonal Profile":["FSH","LH","Prolactin","TSH","T3","T4","Testosterone","Oestradiol","Progesterone","Beta-hCG","AMH"],
+ "Full Blood Count (FBC)":["WBC","RBC","Haemoglobin","Haematocrit","MCV","MCH","MCHC","Platelets","Neutrophils","Lymphocytes","Monocytes","Eosinophils","Basophils"],
+ "HbA1c":["HbA1c"],
+ "Total Protein and Albumin":["Total Protein","Albumin","Globulin"],
+ "Calcium":["Calcium"],
+ "Phosphate":["Phosphate"],
+ "Magnesium":["Magnesium"],
+ "Prothrombin Time (PT) / INR":["PT","INR"],
+ "Activated Partial Thromboplastin Time (APTT)":["APTT"]
 };
 
 const outsourcedTests=new Set([
-"Liver Function Test (LFT)",
-"Electrolytes, Urea and Creatinine (E/U/Cr)",
-"Hormonal Profile","FSH","LH","Prolactin","TSH",
-"T3","T4","Testosterone","Oestradiol","Progesterone",
-"Beta-hCG","AMH","HbA1c","Histopathology",
-"Cytology","Fine Needle Aspiration Cytology"
+ "Liver Function Test (LFT)","Electrolytes, Urea and Creatinine (E/U/Cr)",
+ "Lipid Profile (FLP)","Calcium","Phosphate","Magnesium","Serum Amylase",
+ "Serum Lipase","Total Protein and Albumin","Hormonal Profile","FSH","LH",
+ "Prolactin","TSH","T3","T4","Testosterone","Oestradiol","Progesterone",
+ "Beta-hCG","AMH","Cortisol","Insulin","DHEA-S","PSA","HbA1c",
+ "Histopathology","Cytology","Fine Needle Aspiration Cytology (FNAC)",
+ "Pap Smear","Tissue Biopsy","Body Fluid Cytology","Cervical Biopsy",
+ "Endometrial Biopsy","Doppler Echocardiography","Foetal Echocardiography"
 ]);
 
 function today(){
