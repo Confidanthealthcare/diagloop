@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b5d"><title>DIAGLOOP | Specimen & Result Workflow Upgrade</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b5d"><title>DIAGLOOP | Reporting and Approval Upgrade</title>
 <style>
-:root{--n:#123b5d;--t:#078b8b;--bg:#f3f7fa;--b:#dce5eb;--txt:#243746}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--txt)}header{background:var(--n);color:white;padding:20px}header h1{margin:0 0 7px}header p{margin:5px 0}.facility{color:#a9eeee;font-weight:bold}.wrap{max-width:1200px;margin:auto;padding:14px}.notice{background:#fff8e5;border:1px solid #efd58a;padding:12px;border-radius:8px;line-height:1.5;margin-bottom:14px}nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}button{border:0;border-radius:6px;padding:11px 14px;font-weight:bold;cursor:pointer}nav button{flex:1 1 135px;background:white;color:var(--n);border:1px solid var(--b)}nav button.active,.primary{background:var(--t);color:white}.secondary{background:var(--n);color:white}.page{display:none}.page.active{display:block}h2{color:var(--n)}.card,.result,.stat{background:white;border:1px solid var(--b);border-radius:8px;padding:14px;margin:10px 0}.grid,.two,.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.stat{border-left:4px solid var(--t)}.stat strong{display:block;font-size:24px;color:var(--n);margin-top:7px}label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7df;border-radius:6px;font-size:15px;background:white}textarea{min-height:80px}.checks label{background:#f5f8fa;border:1px solid var(--b);padding:9px;border-radius:6px}.checks input{width:auto;margin-right:7px}.muted{color:#687b89;font-size:13px}.success{color:#087443;font-weight:bold}.error{color:#b42318;font-weight:bold}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--b);text-align:left}th{background:#edf4f7;color:var(--n)}footer{text-align:center;padding:22px;color:#687b89;font-size:12px}@media print{header,nav,.notice,.no-print,footer{display:none!important}body{background:white}.page{display:none!important}#reports{display:block!important}}
+:root{--n:#123b5d;--t:#078b8b;--bg:#f3f7fa;--b:#dce5eb;--txt:#243746}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--txt)}header{background:var(--n);color:white;padding:20px}header h1{margin:0 0 7px}header p{margin:5px 0}.facility{color:#a9eeee;font-weight:bold}.wrap{max-width:1200px;margin:auto;padding:14px}.notice{background:#fff8e5;border:1px solid #efd58a;padding:12px;border-radius:8px;line-height:1.5;margin-bottom:14px}nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}button{border:0;border-radius:6px;padding:11px 14px;font-weight:bold;cursor:pointer}nav button{flex:1 1 135px;background:white;color:var(--n);border:1px solid var(--b)}nav button.active,.primary{background:var(--t);color:white}.secondary{background:var(--n);color:white}.page{display:none}.page.active{display:block}h2{color:var(--n)}.card,.result,.stat{background:white;border:1px solid var(--b);border-radius:8px;padding:14px;margin:10px 0}.grid,.two,.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.stat{border-left:4px solid var(--t)}.stat strong{display:block;font-size:24px;color:var(--n);margin-top:7px}label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7df;border-radius:6px;font-size:15px;background:white}textarea{min-height:80px}.checks label{background:#f5f8fa;border:1px solid var(--b);padding:9px;border-radius:6px}.checks input{width:auto;margin-right:7px}.muted{color:#687b89;font-size:13px}.success{color:#087443;font-weight:bold}.error{color:#b42318;font-weight:bold}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--b);text-align:left}th{background:#edf4f7;color:var(--n)}footer{text-align:center;padding:22px;color:#687b89;font-size:12px}.report-header{text-align:center;border-bottom:2px solid var(--n);padding-bottom:10px;margin-bottom:14px}.report-header h2{margin:4px 0}.report-header h3{margin:12px 0 4px;color:var(--n)}.report-table{width:100%;border-collapse:collapse;margin:12px 0}.report-table th,.report-table td{border:1px solid var(--b);padding:8px;text-align:left}.report-table th{background:#edf4f7}.report-signature{margin-top:38px;display:flex;justify-content:space-between;gap:24px}.report-signature div{width:48%;border-top:1px solid #333;padding-top:6px}@media print{body{background:white!important}body *{visibility:hidden!important}#reportPreview,#reportPreview *{visibility:visible!important}#reportPreview{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important}.no-print{display:none!important}.report-sheet{border:0!important;box-shadow:none!important;margin:0!important;padding:18px!important}.report-table{width:100%;border-collapse:collapse;margin:12px 0}.report-table th,.report-table td{border:1px solid #999;padding:7px;text-align:left}.report-signature{margin-top:42px;display:flex;justify-content:space-between;gap:30px}.report-signature div{width:45%;border-top:1px solid #333;padding-top:7px}}
 </style></head><body>
 <header><h1>DIAGLOOP</h1><p class="facility">CONFIDANT HEALTHCARE SERVICES</p><p>Itoki, Agbado Oja–Abule Ijoko Road, Ifo, Ogun State, Nigeria.</p><p><em>Every Request. Every Test. Every Result. Connected.</em></p></header>
 <div class="wrap"><div class="notice"><b>Development version:</b> Data is stored only in this browser and does not synchronise between devices. It is not secured for real patient information. Use fictional test records only. Do not use for clinical decisions or official patient reporting.</div>
@@ -81,51 +81,135 @@ async function saveSpecimen(action){collectFields();
  let close=E("button","Close");close.className="secondary";close.style.marginLeft="6px";close.onclick=()=>specimenEditor.replaceChildren();c.append(close);specimenEditor.append(c);c.scrollIntoView({behavior:"smooth"})}
 async function worklist(kind){let rs=await all("requests"),target=kind==="lab"?labList:kind==="ultrasound"?ultrasoundList:cardiacList;target.replaceChildren();let list=rs.filter(r=>kind==="lab"? !["Ultrasound","ECG","ECHO"].includes(r.department):kind==="ultrasound"?r.department==="Ultrasound":["ECG","ECHO"].includes(r.department));if(!list.length){target.textContent="No requests available.";return}for(let r of list){let p=await one("patients",r.patientId),d=E("div");d.className="result";d.append(E("b",r.test),E("p",(p?p.name:"Unknown")+" | "+r.id+" | "+r.status));let b=E("button","Open Request");b.className="secondary";b.onclick=()=>editRequest(r.id,kind);d.append(b);target.append(d)}}
 async function editRequest(id,kind){
-let r=await one("requests",id);
-let target=kind==="lab"?labEditor:kind==="ultrasound"?ultrasoundEditor:cardiacEditor;
+let r=await one("requests",id),target=kind==="lab"?labEditor:kind==="ultrasound"?ultrasoundEditor:cardiacEditor;
 target.replaceChildren();
-let p=await one("patients",r.patientId);
-let c=E("div");c.className="card";
-c.append(E("h3",r.test),E("p","Patient: "+(p?p.name:"Unknown")+" | Request: "+r.id),E("p","Current status: "+r.status));
-let inputs={};let ps=kind==="lab"?(params[r.test]||[]):[];
-if(ps.length){c.append(E("h4","Result Parameters"));ps.forEach(k=>{c.append(E("label",k));let x=E("input");x.value=(r.results||{})[k]||"";inputs[k]=x;c.append(x)})}
-else{c.append(E("label",kind==="lab"?"Laboratory findings":"Findings and impression"));let x=E("textarea");x.value=r.reportText||"";inputs.Findings=x;c.append(x)}
+let p=await one("patients",r.patientId),c=E("div");c.className="card";
+c.append(E("h3",r.test),E("p","Patient: "+(p?p.name:"Unknown")+" | Request: "+r.id));
+let statusDisplay=E("p","Current status: "+r.status);statusDisplay.id="requestStatusDisplay";c.append(statusDisplay);
+let inputs={},metaInputs={},ps=kind==="lab"?(params[r.test]||[]):[];
+if(ps.length){
+c.append(E("h4","Result Parameters"));
+let table=E("table");table.className="tablewrap";
+let head=E("tr");["Parameter","Result","Unit","Reference interval"].forEach(x=>head.append(E("th",x)));table.append(head);
+ps.forEach(k=>{
+let row=E("tr"),name=E("td",k),resultCell=E("td"),unitCell=E("td"),rangeCell=E("td");
+let value=E("input");value.placeholder="Result";value.value=(r.results||{})[k]||"";inputs[k]=value;resultCell.append(value);
+let unit=E("input");unit.placeholder="Unit";unit.value=((r.resultMeta||{})[k]||{}).unit||"";metaInputs[k]=metaInputs[k]||{};metaInputs[k].unit=unit;unitCell.append(unit);
+let range=E("input");range.placeholder="Reference interval";range.value=((r.resultMeta||{})[k]||{}).referenceInterval||"";metaInputs[k].referenceInterval=range;rangeCell.append(range);
+row.append(name,resultCell,unitCell,rangeCell);table.append(row);
+});
+let tw=E("div");tw.className="tablewrap";tw.append(table);c.append(tw);
+}else{
+c.append(E("label",kind==="lab"?"Laboratory findings":"Findings and impression"));
+let x=E("textarea");x.value=r.reportText||"";inputs.Findings=x;c.append(x);
+}
 c.append(E("h4","Primary Scientist Approval"));
-c.append(E("label","Primary Scientist's Full Name"));let scientist=E("input");scientist.placeholder="Enter authorised scientist's name";scientist.value=r.primaryScientist||"";c.append(scientist);
-c.append(E("label","Professional Designation"));let designation=E("input");designation.placeholder="e.g. Medical Laboratory Scientist";designation.value=r.primaryScientistDesignation||"";c.append(designation);
-let approval=E("input");approval.type="checkbox";approval.checked=!!r.primaryScientistApproved;let approvalLabel=E("label","I confirm that I have reviewed the results and authorise this report.");approvalLabel.prepend(approval);c.append(approvalLabel);
+c.append(E("label","Primary Scientist's Full Name"));
+let scientist=E("input");scientist.placeholder="Enter authorised scientist's name";scientist.value=r.primaryScientist||"";c.append(scientist);
+c.append(E("label","Professional Designation"));
+let designation=E("input");designation.placeholder="e.g. Medical Laboratory Scientist";designation.value=r.primaryScientistDesignation||"";c.append(designation);
+let approval=E("input");approval.type="checkbox";approval.checked=!!r.primaryScientistApproved;
+let approvalLabel=E("label","I confirm that I have reviewed the results and authorise this report.");approvalLabel.prepend(approval);c.append(approvalLabel);
 let note=E("p","");note.className="notice";c.append(note);
+function collectResults(){
+r.results={};Object.keys(inputs).forEach(k=>r.results[k]=inputs[k].value.trim());
+r.resultMeta={};Object.keys(metaInputs).forEach(k=>r.resultMeta[k]={unit:metaInputs[k].unit.value.trim(),referenceInterval:metaInputs[k].referenceInterval.value.trim()});
+r.reportText=inputs.Findings?inputs.Findings.value.trim():"";
+}
 let save=E("button","Save Results");save.className="primary";save.onclick=async()=>{
-r.results={};Object.keys(inputs).forEach(k=>r.results[k]=inputs[k].value.trim());r.reportText=inputs.Findings?inputs.Findings.value.trim():"";
-let has=Object.values(r.results).some(Boolean)||!!r.reportText;if(!has){alert("Enter at least one result or finding.");return}
-// Any change to results cancels a previous approval so revised results are reviewed again.
-r.primaryScientistApproved=false;r.primaryScientist="";r.primaryScientistDesignation="";r.primaryScientistApprovedAt="";r.reportReleased=false;r.reportReleasedAt="";
-r.status="Pending Review";r.resultEnteredAt=now();await put("requests",r);approval.checked=false;scientist.value="";designation.value="";note.textContent="Results saved. Awaiting primary scientist approval.";await worklist(kind);await dashboard();
+collectResults();
+let has=Object.values(r.results).some(Boolean)||!!r.reportText;
+if(!has){alert("Enter at least one result or finding.");return}
+r.primaryScientistApproved=false;r.primaryScientist="";r.primaryScientistDesignation="";r.primaryScientistApprovedAt="";
+r.reportReleased=false;r.reportReleasedAt="";r.status="Pending Review";r.resultEnteredAt=now();
+await put("requests",r);approval.checked=false;scientist.value="";designation.value="";
+statusDisplay.textContent="Current status: "+r.status;
+note.textContent="Results saved. Previous approval and release have been cleared because the results were changed. Awaiting primary scientist approval.";
+await worklist(kind);await dashboard();
 };c.append(save);
 let approve=E("button","Approve Report");approve.className="primary";approve.style.marginLeft="6px";approve.onclick=async()=>{
-let has=Object.values(r.results||{}).some(Boolean)||!!r.reportText;if(!has){alert("Save the results before approval.");return}
+collectResults();
+let has=Object.values(r.results||{}).some(Boolean)||!!r.reportText;
+if(!has){alert("Save the results before approval.");return}
 if(!scientist.value.trim()){alert("Enter the primary scientist's full name.");return}
 if(!designation.value.trim()){alert("Enter the scientist's professional designation.");return}
 if(!approval.checked){alert("The scientist must confirm review and approval.");return}
 if(!confirm("Confirm that you have reviewed and approve this report?"))return;
-r.primaryScientist=scientist.value.trim();r.primaryScientistDesignation=designation.value.trim();r.primaryScientistApproved=true;r.primaryScientistApprovedAt=now();r.status="Approved";await put("requests",r);note.textContent="Report approved by "+r.primaryScientist+".";await worklist(kind);await dashboard();
+r.primaryScientist=scientist.value.trim();r.primaryScientistDesignation=designation.value.trim();
+r.primaryScientistApproved=true;r.primaryScientistApprovedAt=now();r.status="Approved";
+await put("requests",r);statusDisplay.textContent="Current status: "+r.status;
+note.textContent="Report approved by "+r.primaryScientist+". It is ready for release.";
+await worklist(kind);await dashboard();
 };c.append(approve);
 let release=E("button","Release Report");release.className="secondary";release.style.marginLeft="6px";release.onclick=async()=>{
 if(!r.primaryScientistApproved){alert("The primary scientist must approve this report before release.");return}
-if(!confirm("Release this approved report?"))return;r.reportReleased=true;r.reportReleasedAt=now();r.status="Reported";await put("requests",r);note.textContent="Report successfully released.";await worklist(kind);await dashboard();
+if(r.reportReleased){alert("This report has already been released.");return}
+if(!confirm("Release this approved report?"))return;
+r.reportReleased=true;r.reportReleasedAt=now();r.status="Reported";
+await put("requests",r);statusDisplay.textContent="Current status: Reported";
+note.textContent="Report successfully released. Current status: Reported.";
+await worklist(kind);await dashboard();
 };c.append(release);
-let preview=E("button","Preview Report");preview.className="secondary";preview.style.marginLeft="6px";preview.onclick=()=>previewReport(r.id);c.append(preview);target.append(c)
+let preview=E("button","Preview Report");preview.className="secondary";preview.style.marginLeft="6px";preview.onclick=()=>previewReport(r.id);c.append(preview);
+target.append(c);
 }
+
+
 async function renderVisits(){let vs=await all("visits"),ps=await all("patients");visitList.replaceChildren();if(!vs.length){visitList.textContent="No visit records.";return}let t=E("table"),h=E("tr");["Visit ID","Patient","Date"].forEach(x=>h.append(E("th",x)));t.append(h);vs.forEach(v=>{let p=ps.find(x=>x.id===v.patientId),r=E("tr");[v.id,p?p.name:"Unknown",v.date].forEach(x=>r.append(E("td",x)));t.append(r)});let w=E("div");w.className="tablewrap";w.append(t);visitList.append(w)}
 reportSearch.oninput=renderReports;async function renderReports(){let term=reportSearch.value.toLowerCase(),rs=await all("requests"),ps=await all("patients");reportList.replaceChildren();for(let r of rs){let p=ps.find(x=>x.id===r.patientId);if(!r.id.toLowerCase().includes(term)&&!(p&&p.name.toLowerCase().includes(term)))continue;let d=E("div");d.className="result";d.append(E("b",r.test),E("p",(p?p.name:"Unknown")+" | "+r.id+" | "+r.status));let b=E("button","Preview Report");b.className="secondary";b.onclick=()=>previewReport(r.id);d.append(b);reportList.append(d)}}
 async function previewReport(id){
-let r=await one("requests",id),p=await one("patients",r.patientId);reportPreview.replaceChildren();let c=E("div");c.className="card";
-["CONFIDANT HEALTHCARE SERVICES","DIAGNOSTIC INVESTIGATION REPORT","Patient: "+(p?p.name:"Unknown"),"Patient ID: "+r.patientId,"Sex: "+(p?p.sex:"Not recorded")+" | Age category: "+(p?p.ageCategory:"Not recorded"),"Request: "+r.id,"Investigation: "+r.test,"Department: "+r.department,"Date: "+r.date,"Route: "+r.route,"Status: "+r.status].forEach(x=>c.append(E("p",x)));
-c.append(E("h3","Results / Findings"));if(Object.keys(r.results||{}).length)Object.entries(r.results).forEach(([k,v])=>c.append(E("p",k+": "+v)));else c.append(E("p",r.reportText||"No results entered."));
-c.append(E("h3","Primary Scientist Approval"),E("p","Scientist: "+(r.primaryScientist||"Not yet approved")),E("p","Designation: "+(r.primaryScientistDesignation||"Not recorded")),E("p","Approval date/time: "+(r.primaryScientistApprovedAt?new Date(r.primaryScientistApprovedAt).toLocaleString():"Pending")),E("p","Approval status: "+(r.primaryScientistApproved?"APPROVED":"PENDING")));
-c.append(E("p",r.reportReleased?"Report released: "+new Date(r.reportReleasedAt).toLocaleString():"Report has not yet been released."));
-let b=E("button","Print Report");b.className="primary no-print";b.onclick=()=>window.print();c.append(b);reportPreview.append(c)
+let r=await one("requests",id),p=await one("patients",r.patientId);
+reportPreview.replaceChildren();
+let c=E("div");c.className="card report-sheet";
+let title=E("div");title.className="report-header";
+title.append(E("h2","CONFIDANT HEALTHCARE SERVICES"),E("p","Itoki, Agbado Oja–Abule Ijoko Road, Ifo, Ogun State, Nigeria."),E("h3","DIAGNOSTIC INVESTIGATION REPORT"));
+c.append(title);
+let info=E("table");info.className="report-table";
+let infoRows=[
+["Patient name",(p?p.name:"Unknown"),"Patient ID",r.patientId],
+["Sex",(p?p.sex:"Not recorded"),"Age category",(p?p.ageCategory:"Not recorded")],
+["Date of birth",(p&&p.dob?p.dob:"Not provided"),"Request ID",r.id],
+["Investigation",r.test,"Department",r.department],
+["Request date",r.date,"Report date",r.reportReleasedAt?new Date(r.reportReleasedAt).toLocaleDateString():today()],
+["Referral route",r.route,"Report status",r.status]
+];
+infoRows.forEach(a=>{let tr=E("tr");a.forEach((v,i)=>tr.append(E(i%2===0?"th":"td",v||"—")));info.append(tr)});
+c.append(info);
+c.append(E("h3","Laboratory Results / Findings"));
+if(Object.keys(r.results||{}).length){
+let t=E("table");t.className="report-table";
+let h=E("tr");["Parameter","Result","Unit","Reference interval"].forEach(x=>h.append(E("th",x)));t.append(h);
+Object.entries(r.results).forEach(([k,v])=>{
+let m=(r.resultMeta||{})[k]||{},tr=E("tr");
+[k,v||"—",m.unit||"—",m.referenceInterval||"—"].forEach(x=>tr.append(E("td",x)));
+t.append(tr);
+});
+c.append(t);
+}else{
+c.append(E("p",r.reportText||"No results entered."));
 }
+if(r.clinicalInfo){c.append(E("h3","Clinical Information"),E("p",r.clinicalInfo))}
+c.append(E("h3","Primary Scientist Approval"));
+let approvalTable=E("table");approvalTable.className="report-table";
+[
+["Scientist's name",r.primaryScientist||"Not yet approved"],
+["Professional designation",r.primaryScientistDesignation||"Not recorded"],
+["Approval status",r.primaryScientistApproved?"APPROVED":"PENDING"],
+["Approval date and time",r.primaryScientistApprovedAt?new Date(r.primaryScientistApprovedAt).toLocaleString():"Pending"],
+["Report release status",r.reportReleased?"REPORTED":"NOT RELEASED"],
+["Release date and time",r.reportReleasedAt?new Date(r.reportReleasedAt).toLocaleString():"Not released"]
+].forEach(a=>{let tr=E("tr");tr.append(E("th",a[0]),E("td",a[1]));approvalTable.append(tr)});
+c.append(approvalTable);
+let sign=E("div");sign.className="report-signature";
+let s1=E("div");s1.append(E("p",r.primaryScientist||"____________________________"),E("p",r.primaryScientistDesignation||"Primary Scientist"),E("p","Authorised Scientist"));
+let s2=E("div");s2.append(E("p","____________________________"),E("p","Date / Facility stamp"));
+sign.append(s1,s2);c.append(sign);
+c.append(E("p","Reference intervals and units must be appropriate to the method, patient population and current laboratory SOP. Confirm all entries before report release."));
+c.append(E("p","CONFIDANT HEALTHCARE SERVICES | Powered by DIAGLOOP"));
+let b=E("button","Print Report");b.className="primary no-print";b.onclick=()=>window.print();c.append(b);
+reportPreview.append(c);
+}
+
 async function migrateSpecimens(){let [rs,ss]=await Promise.all([all("requests"),all("specimens")]);let existing=new Set(ss.map(s=>s.requestId));for(let r of rs)if(!existing.has(r.id)&&!noSample.has(r.department))await makeSpecimen(r)}
 (async()=>{try{db=await dbOpen();await migrateSpecimens();await dashboard()}catch(e){console.error(e);document.body.innerHTML="<h2>DIAGLOOP database could not be opened.</h2><p>Reload and check browser storage.</p>"}})();
 </script></body></html>
