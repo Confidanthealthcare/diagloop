@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b5d">
-<title>DIAGLOOP | Confidant Healthcare Services</title>
+<title>DIAGLOOP | Reporting & Print Refinement</title>
 <style>
 :root{--n:#123b5d;--t:#078b8b;--bg:#f3f7fa;--b:#dce5eb;--txt:#243746}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--txt)}
@@ -22,9 +22,26 @@ footer{text-align:center;padding:22px;color:#687b89;font-size:12px}.report-heade
 .report-table th,.report-table td{border:1px solid var(--b);padding:8px;text-align:left}.report-table th{background:#edf4f7}
 .report-signature{margin-top:38px;display:flex;justify-content:space-between;gap:24px}.report-signature div{width:48%;border-top:1px solid #333;padding-top:6px}
 .badge{display:inline-block;padding:4px 8px;border-radius:12px;background:#e8f4f4;font-size:12px;font-weight:bold}
-@media print{body{background:white!important}body *{visibility:hidden!important}#reportPreview,#reportPreview *{visibility:visible!important}#reportPreview{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important}.no-print{display:none!important}.report-sheet{border:0!important;box-shadow:none!important;margin:0!important;padding:18px!important}.report-table{width:100%;border-collapse:collapse}.report-table th,.report-table td{border:1px solid #999;padding:7px}.report-signature{margin-top:42px}}
-</style></head>
-<body>
+@page{size:A4 portrait;margin:9mm}
+@media print{
+html,body{width:100%!important;background:#fff!important;margin:0!important;padding:0!important}
+body *{visibility:hidden!important}
+#reportPreview,#reportPreview *{visibility:visible!important}
+#reportPreview{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important}
+#reportPreview .report-sheet{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;width:100%!important;font-size:9.5pt!important;line-height:1.25!important}
+#reportPreview .report-header{padding-bottom:5px!important;margin-bottom:7px!important}
+#reportPreview .report-header h2{font-size:16pt!important;margin:0 0 3px!important}
+#reportPreview .report-header h3{font-size:12pt!important;margin:5px 0 2px!important}
+#reportPreview h3{font-size:11pt!important;margin:7px 0 4px!important}
+#reportPreview p{margin:3px 0!important}
+#reportPreview .report-table{font-size:8.5pt!important;margin:5px 0!important;break-inside:avoid!important}
+#reportPreview .report-table th,#reportPreview .report-table td{padding:4px 5px!important;border:1px solid #999!important}
+#reportPreview .report-signature{margin-top:15px!important;gap:18px!important;break-inside:avoid!important}
+#reportPreview .report-signature div{padding-top:4px!important}
+#reportPreview .result{padding:5px!important;margin:4px 0!important;break-inside:avoid!important}
+#reportPreview .no-print{display:none!important}
+}
+</style><body>
 <header><h1>DIAGLOOP</h1><p class="facility">CONFIDANT HEALTHCARE SERVICES</p>
 <p>25 Agbado Oja–Abule Ijoko Road, Itoki, Ifo, Ogun State, Nigeria.</p>
 <p>Email: confidanthealthcare@gmail.com | 09137125205 | 08188994154</p>
@@ -52,7 +69,7 @@ footer{text-align:center;padding:22px;color:#687b89;font-size:12px}.report-heade
 <section id="laboratory" class="page"><h2>Laboratory Workbench</h2><div class="card" id="labList"></div><div id="labEditor"></div></section>
 <section id="ultrasound" class="page"><h2>Ultrasound Workbench</h2><div class="card" id="ultrasoundList"></div><div id="ultrasoundEditor"></div></section>
 <section id="cardiac" class="page"><h2>ECG / ECHO Workbench</h2><div class="card" id="cardiacList"></div><div id="cardiacEditor"></div></section>
-<section id="reports" class="page"><h2>Diagnostic Reports &amp; Amendment History</h2><div class="card"><label>Search by patient, test, request ID or report number</label><input id="reportSearch"><div id="reportList"></div></div><div id="reportPreview"></div></section>
+<section id="reports" class="page"><h2>Diagnostic Reports &amp; Amendment History</h2><div class="card"><label>Search by patient, test, request ID or report number</label><input id="reportSearch"><div id="reportList"></div></div><div id="reportPreview"></div><div id="amendmentEditor"></div></section>
 <section id="visits" class="page"><h2>Visit Records</h2><div class="card" id="visitList"></div></section>
 <footer>CONFIDANT HEALTHCARE SERVICES<br>Powered by DIAGLOOP</footer></div>
 <script>
@@ -116,7 +133,10 @@ let preview=E("button","Preview Report");preview.className="secondary";preview.o
 function newReportNumber(){let d=new Date(),date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("");return"CHS-"+date+"-"+uid("").slice(0,6)}
 async function amendmentsFor(id){return(await all("reportAmendments")).filter(a=>a.requestId===id).sort((x,y)=>x.version-y.version)}
 async function latestSnapshot(r){let as=await amendmentsFor(r.id);return as.length?as[as.length-1].snapshot:{results:r.results||{},resultMeta:r.resultMeta||{},reportText:r.reportText||"",scientist:r.primaryScientist||"",designation:r.primaryScientistDesignation||"",approvedAt:r.primaryScientistApprovedAt||"",version:r.reportVersion||1,reportNumber:r.reportNumber||"Not assigned"}}
-async function renderReports(){let term=$("reportSearch").value.toLowerCase(),rs=await all("requests"),ps=await all("patients"),out=$("reportList");out.replaceChildren();let list=rs.filter(r=>r.reportReleased||r.primaryScientistApproved||r.status==="Pending Review").filter(r=>{let p=ps.find(x=>x.id===r.patientId);return[r.id,r.reportNumber||"",r.test,p?p.name:""].some(x=>x.toLowerCase().includes(term))}).sort((a,b)=>(b.reportReleasedAt||b.createdAt||"").localeCompare(a.reportReleasedAt||a.createdAt||""));if(!list.length){out.textContent="No matching reports.";return}for(let r of list){let p=ps.find(x=>x.id===r.patientId),as=await amendmentsFor(r.id),d=E("div");d.className="result";d.append(E("b",r.test),E("p",(p?p.name:"Unknown")+" | "+r.id+" | "+(r.reportNumber||"Not yet numbered")),E("span",r.status+" | "+as.length+" amendment(s)"));let prev=E("button","Preview Latest Report");prev.className="secondary";prev.onclick=()=>previewReport(r.id);d.append(prev);if(r.reportReleased){let amend=E("button","Amend Released Report");amend.className="primary";amend.onclick=()=>amendReport(r.id);d.append(amend)}out.append(d)}}
+async function renderReports(){
+ let allRequests=await all("requests");
+ for(let oldReport of allRequests){if(oldReport.reportReleased&&!oldReport.reportNumber){oldReport.reportNumber=newReportNumber();oldReport.reportVersion=oldReport.reportVersion||1;await put("requests",oldReport)}}
+ let term=$("reportSearch").value.toLowerCase(),rs=await all("requests"),ps=await all("patients"),out=$("reportList");out.replaceChildren();let list=rs.filter(r=>r.reportReleased||r.primaryScientistApproved||r.status==="Pending Review").filter(r=>{let p=ps.find(x=>x.id===r.patientId);return[r.id,r.reportNumber||"",r.test,p?p.name:""].some(x=>x.toLowerCase().includes(term))}).sort((a,b)=>(b.reportReleasedAt||b.createdAt||"").localeCompare(a.reportReleasedAt||a.createdAt||""));if(!list.length){out.textContent="No matching reports.";return}for(let r of list){let p=ps.find(x=>x.id===r.patientId),as=await amendmentsFor(r.id),d=E("div");d.className="result";d.append(E("b",r.test),E("p",(p?p.name:"Unknown")+" | "+r.id+" | "+(r.reportNumber||"Not yet numbered")),E("span",r.status+" | "+as.length+" amendment(s)"));let prev=E("button","Preview Latest Report");prev.className="secondary";prev.onclick=()=>previewReport(r.id);d.append(prev);if(r.reportReleased){let amend=E("button","Amend Released Report");amend.className="primary";amend.onclick=()=>amendReport(r.id);d.append(amend)}out.append(d)}}
 $("reportSearch").oninput=renderReports;
 async function previewReport(id){let r=await one("requests",id);if(!r)return;let p=await one("patients",r.patientId),snap=await latestSnapshot(r),as=await amendmentsFor(id),out=$("reportPreview");out.replaceChildren();let c=E("div");c.className="card report-sheet";let head=E("div");head.className="report-header";head.append(E("h2","CONFIDANT HEALTHCARE SERVICES"),E("p","25 Agbado Oja–Abule Ijoko Road, Itoki, Ifo, Ogun State, Nigeria."),E("p","confidanthealthcare@gmail.com | 09137125205 | 08188994154"),E("h3","DIAGNOSTIC INVESTIGATION REPORT"));c.append(head);
 let inf=E("table");inf.className="report-table";[["Patient name",p?p.name:"Unknown","Patient ID",r.patientId],["Sex",p?p.sex:"Not recorded","Age category",p?p.ageCategory:"Not recorded"],["Date of birth",p&&p.dob?p.dob:"Not provided","Request ID",r.id],["Investigation",r.test,"Department",r.department],["Request date",r.date,"Report number",r.reportNumber||"Not assigned"],["Report date",r.reportReleasedAt?new Date(r.reportReleasedAt).toLocaleDateString():"Not released","Version","v"+snap.version],["Referral route",r.route,"Report status",as.length?"AMENDED":r.status]].forEach(row=>{let tr=E("tr");row.forEach((v,i)=>tr.append(E(i%2===0?"th":"td",v||"—")));inf.append(tr)});c.append(inf);
@@ -124,12 +144,55 @@ c.append(E("h3","Laboratory Results / Findings"));if(Object.keys(snap.results||{
 if(r.clinicalInfo)c.append(E("h3","Clinical Information"),E("p",r.clinicalInfo));c.append(E("h3","Primary Scientist Approval"));let ap=E("table");ap.className="report-table";[["Scientist",snap.scientist||"Not recorded"],["Designation",snap.designation||"Not recorded"],["Approval date",snap.approvedAt?new Date(snap.approvedAt).toLocaleString():"Not recorded"],["Release date",r.reportReleasedAt?new Date(r.reportReleasedAt).toLocaleString():"Not released"]].forEach(x=>{let tr=E("tr");tr.append(E("th",x[0]),E("td",x[1]));ap.append(tr)});c.append(ap);
 if(as.length){c.append(E("h3","Amendment History"));as.forEach(a=>{let d=E("div");d.className="result";d.append(E("b","Version "+a.version+" — "+new Date(a.createdAt).toLocaleString()),E("p","Reason: "+a.reason),E("p","Amended by: "+a.amendedBy+" | Approved by: "+a.approvedBy));c.append(d)})}
 let sign=E("div");sign.className="report-signature";let s1=E("div");s1.append(E("p",snap.scientist||"____________________________"),E("p",snap.designation||"Primary Scientist"),E("p","Authorised Scientist"));let s2=E("div");s2.append(E("p","____________________________"),E("p","Date / Facility stamp"));sign.append(s1,s2);c.append(sign,E("p","Reference intervals and units must be appropriate to the method, patient population and current laboratory SOP. Verify all entries before release."),E("p","CONFIDANT HEALTHCARE SERVICES | Powered by DIAGLOOP"));let print=E("button","Print Report");print.className="primary no-print";print.onclick=()=>window.print();c.append(print);if(r.reportReleased){let amend=E("button","Amend Report");amend.className="secondary no-print";amend.onclick=()=>amendReport(id);c.append(amend)}out.append(c);page("reports");out.scrollIntoView({behavior:"smooth"})}
-async function amendReport(id){let r=await one("requests",id);if(!r||!r.reportReleased){alert("Only a released report can be amended.");return}let old=await latestSnapshot(r),reason=prompt("State the specific reason for amending this released report:");if(!reason||!reason.trim())return;let amendedBy=prompt("Enter full name of person making the amendment:");if(!amendedBy||!amendedBy.trim())return;
-let resultText=prompt("Enter the corrected findings/results as a JSON object. For example: {\"Hb\":\"12.5\"}. For non-parameterised reports, enter {} and use the findings field below.",JSON.stringify(old.results||{}));if(resultText===null)return;let corrected;try{corrected=JSON.parse(resultText);if(!corrected||Array.isArray(corrected)||typeof corrected!=="object")throw 0}catch(_){alert("The results must be a valid JSON object. No amendment was saved.");return}
-let findings=prompt("Enter corrected narrative findings (leave blank if not applicable):",old.reportText||"");if(findings===null)return;let scientist=prompt("Primary Scientist approving this amendment — full name:");if(!scientist||!scientist.trim())return;let designation=prompt("Primary Scientist's professional designation:");if(!designation||!designation.trim())return;if(!confirm("Confirm the amendment, its reason and primary scientist approval? The original released report will be preserved."))return;
-let as=await amendmentsFor(id),version=(as.length?as[as.length-1].version:(r.reportVersion||1))+1,snapshot={results:corrected,resultMeta:old.resultMeta||{},reportText:findings,scientist:scientist.trim(),designation:designation.trim(),approvedAt:now(),version,reportNumber:r.reportNumber||newReportNumber()};
-let amendment={id:uid("AMD-"),requestId:id,patientId:r.patientId,version,reason:reason.trim(),amendedBy:amendedBy.trim(),approvedBy:scientist.trim(),createdAt:now(),originalSnapshot:old,snapshot};
-await add("reportAmendments",amendment);r.reportNumber=r.reportNumber||newReportNumber();r.status="Amended";r.latestAmendmentAt=amendment.createdAt;r.latestAmendmentVersion=version;await put("requests",r);alert("Amendment saved as version "+version+". The original released report remains preserved in the amendment record.");await renderReports();await previewReport(id)}
+async function amendReport(id){
+ let r=await one("requests",id);
+ if(!r||!r.reportReleased){alert("Only a released report can be amended.");return}
+ let old=await latestSnapshot(r),box=$("amendmentEditor");
+ box.replaceChildren();
+ let c=E("div");c.className="card";
+ c.append(E("h3","Amend Released Report — "+r.test));
+ c.append(E("p","The original released report will be preserved. The corrected report will be saved as a new version after Primary Scientist approval."));
+ let reason=E("textarea");reason.placeholder="Explain clearly why this report requires amendment.";c.append(E("label","Reason for amendment *"),reason);
+ let amendedBy=E("input");amendedBy.placeholder="Full name of person making the amendment";c.append(E("label","Amended by *"),amendedBy);
+ let corrected={},meta={};
+ let keys=Object.keys(old.results||{});
+ if(keys.length){
+   c.append(E("h4","Corrected Results"));
+   let t=E("table"),h=E("tr");["Parameter","Corrected result","Unit","Reference interval"].forEach(x=>h.append(E("th",x)));t.append(h);
+   keys.forEach(k=>{
+     let tr=E("tr"),td=E("td",k),v=E("input"),u=E("input"),ri=E("input"),m=(old.resultMeta||{})[k]||{};
+     v.value=(old.results||{})[k]||"";v.placeholder="Corrected result";u.value=m.unit||"";u.placeholder="Unit";ri.value=m.referenceInterval||"";ri.placeholder="Reference interval";
+     corrected[k]=v;meta[k]={unit:u,referenceInterval:ri};
+     [td,v,u,ri].forEach((el,i)=>{if(i===0)tr.append(el);else{let cell=E("td");cell.append(el);tr.append(cell)}});t.append(tr);
+   });
+   let w=E("div");w.className="tablewrap";w.append(t);c.append(w);
+ }
+ let findings=E("textarea");findings.value=old.reportText||"";findings.placeholder="Corrected findings / impression, if applicable";c.append(E("label","Corrected findings / impression"),findings);
+ c.append(E("h4","Primary Scientist Approval"));
+ let scientist=E("input");scientist.placeholder="Full name of approving Primary Scientist";c.append(E("label","Primary Scientist's full name *"),scientist);
+ let designation=E("input");designation.placeholder="Professional designation";c.append(E("label","Professional designation *"),designation);
+ let confirmBox=E("input");confirmBox.type="checkbox";let confirmLabel=E("label","I confirm that I have reviewed and approve this amended report.");confirmLabel.prepend(confirmBox);c.append(confirmLabel);
+ let msg=E("p","");msg.className="notice";c.append(msg);
+ let save=E("button","Save Approved Amendment");save.className="primary";
+ save.onclick=async()=>{
+   if(!reason.value.trim()||!amendedBy.value.trim()||!scientist.value.trim()||!designation.value.trim()||!confirmBox.checked){alert("Complete all required fields and confirm Primary Scientist approval.");return}
+   if(!confirm("Save this amended report as a new version? The original released report will remain in the amendment history."))return;
+   let newResults={};Object.keys(corrected).forEach(k=>newResults[k]=corrected[k].value.trim());
+   let newMeta={};Object.keys(meta).forEach(k=>newMeta[k]={unit:meta[k].unit.value.trim(),referenceInterval:meta[k].referenceInterval.value.trim()});
+   let as=await amendmentsFor(id),version=(as.length?as[as.length-1].version:(r.reportVersion||1))+1;
+   let approvedAt=now(),snapshot={results:newResults,resultMeta:newMeta,reportText:findings.value.trim(),scientist:scientist.value.trim(),designation:designation.value.trim(),approvedAt,version,reportNumber:r.reportNumber||newReportNumber()};
+   let amendment={id:uid("AMD-"),requestId:id,patientId:r.patientId,version,reason:reason.value.trim(),amendedBy:amendedBy.value.trim(),approvedBy:scientist.value.trim(),createdAt:approvedAt,originalSnapshot:old,snapshot};
+   try{
+     await add("reportAmendments",amendment);
+     r.reportNumber=r.reportNumber||newReportNumber();r.status="Amended";r.latestAmendmentAt=approvedAt;r.latestAmendmentVersion=version;
+     await put("requests",r);
+     msg.textContent="Amendment saved as version "+version+". Original report preserved.";
+     box.replaceChildren();await renderReports();await previewReport(id);
+   }catch(e){console.error(e);msg.textContent="Could not save amendment. Please retry; the original report has not been changed."}
+ };
+ let cancel=E("button","Cancel");cancel.className="secondary";cancel.onclick=()=>box.replaceChildren();
+ c.append(save,cancel);box.append(c);c.scrollIntoView({behavior:"smooth"});
+}
 async function renderVisits(){let vs=await all("visits"),ps=await all("patients"),out=$("visitList");out.replaceChildren();if(!vs.length){out.textContent="No visit records.";return}let t=E("table"),h=E("tr");["Visit ID","Patient","Date"].forEach(x=>h.append(E("th",x)));t.append(h);vs.forEach(v=>{let p=ps.find(x=>x.id===v.patientId),tr=E("tr");[v.id,p?p.name:"Unknown",v.date].forEach(x=>tr.append(E("td",x)));t.append(tr)});let w=E("div");w.className="tablewrap";w.append(t);out.append(w)}
 async function migrateSpecimens(){let [rs,ss]=await Promise.all([all("requests"),all("specimens")]),existing=new Set(ss.map(s=>s.requestId));for(let r of rs)if(!existing.has(r.id)&&!noSample.has(r.department))await makeSpecimen(r)}
 (async()=>{try{db=await dbOpen();await migrateSpecimens();await dashboard()}catch(e){console.error(e);document.body.innerHTML="<h2>DIAGLOOP database could not be opened.</h2><p>Reload and check browser storage. Do not clear site data.</p>"}})();
